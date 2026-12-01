@@ -229,17 +229,18 @@ export class BrickBreakerEngine {
   }
 
   private initBackgroundMotes(): void {
-    const sidesOptions: Array<3 | 4 | 6> = [3, 4, 6];
+    const pointOptions: Array<4 | 5 | 6> = [5, 5, 4, 6];
     this.bgMotes = Array.from({length: BG_MOTE_COUNT}, (_, i) => ({
       x: Math.random() * CANVAS_WIDTH,
       y: Math.random() * CANVAS_HEIGHT,
       vx: (Math.random() - 0.5) * 32,
       vy: -16 - Math.random() * 28,
-      size: 6 + Math.random() * 14,
+      size: 6 + Math.random() * 11,
       rotation: Math.random() * Math.PI * 2,
       vRot: (Math.random() - 0.5) * 1.1,
-      sides: sidesOptions[i % sidesOptions.length],
-      alpha: 0.12 + Math.random() * 0.16,
+      points: pointOptions[i % pointOptions.length],
+      twinklePhase: Math.random() * Math.PI * 2,
+      alpha: 0.16 + Math.random() * 0.2,
       hueOffset: (i * 37) % 360,
     }));
   }
@@ -828,6 +829,7 @@ export class BrickBreakerEngine {
       m.x += m.vx * dt * pulseBoost;
       m.y += m.vy * dt * pulseBoost;
       m.rotation += m.vRot * dt * pulseBoost;
+      m.twinklePhase += dt * 3.2;
 
       if (m.y < -30) {
         m.y = CANVAS_HEIGHT + 30;
@@ -1784,26 +1786,33 @@ export class BrickBreakerEngine {
     }
     ctx.stroke();
 
-    // Drifting rainbow-tinted geometric shapes
+    // Drifting colorful twinkling background stars
     for (let i = 0; i < this.bgMotes.length; i++) {
       const m = this.bgMotes[i];
       const moteHue = (this.displayHue + m.hueOffset) % 360;
+      const twinkle = 0.78 + 0.22 * Math.sin(m.twinklePhase);
+      const outerR = m.size * twinkle;
+      const innerR = outerR * (m.points === 4 ? 0.36 : 0.44);
+      const totalVertices = m.points * 2;
+      const starAlpha = m.alpha + this.bgPulse * 0.16;
+
       ctx.save();
       ctx.translate(m.x, m.y);
       ctx.rotate(m.rotation);
-      ctx.strokeStyle = `hsla(${moteHue}, 90%, 68%, ${
-        m.alpha + this.bgPulse * 0.12
-      })`;
-      ctx.lineWidth = 1.35;
+      ctx.fillStyle = `hsla(${moteHue}, 92%, 70%, ${starAlpha * 0.45})`;
+      ctx.strokeStyle = `hsla(${moteHue}, 95%, 74%, ${starAlpha})`;
+      ctx.lineWidth = 1.25;
       ctx.beginPath();
-      for (let s = 0; s < m.sides; s++) {
-        const a = (s * Math.PI * 2) / m.sides;
-        const px = Math.cos(a) * m.size;
-        const py = Math.sin(a) * m.size;
-        if (s === 0) ctx.moveTo(px, py);
+      for (let v = 0; v < totalVertices; v++) {
+        const r = v % 2 === 0 ? outerR : innerR;
+        const a = (v * Math.PI) / m.points - Math.PI / 2;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (v === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
       ctx.closePath();
+      ctx.fill();
       ctx.stroke();
       ctx.restore();
     }

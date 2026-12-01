@@ -209,10 +209,10 @@ export function BrickBreakerGame() {
   const nextLevelConfig = LEVELS[hud.level] ?? null;
 
   return (
-    <div className="min-h-screen w-full bg-[#0B1120] text-[#F8FAFC] flex flex-col items-center justify-center px-4 py-4 sm:py-6">
-      <div className="w-full max-w-[900px] flex flex-col gap-3">
+    <div className="min-h-[100dvh] w-full bg-[#0B1120] text-[#F8FAFC] flex flex-col items-center justify-center px-2.5 py-2.5 sm:px-4 sm:py-6">
+      <div className="w-full max-w-[900px] flex flex-col gap-2.5 sm:gap-3">
         {/* Top Unobtrusive HUD */}
-        <header className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-[#111827] border border-slate-800 rounded-lg">
+        <header className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 px-3 py-2.5 sm:px-4 sm:py-3 bg-[#111827] border border-slate-800 rounded-lg">
           {/* Left: Game Identity & Level Context */}
           <div className="flex items-baseline gap-3 min-w-0">
             <h1 className="text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0">
@@ -317,7 +317,7 @@ export function BrickBreakerGame() {
 
         {/* Main Game Canvas Frame */}
         <main className="relative w-full bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden shadow-2xl">
-          <div className="w-full aspect-[860/560] max-h-[calc(100vh-195px)] mx-auto flex items-center justify-center">
+          <div className="w-full aspect-[860/560] max-h-[calc(100dvh-210px)] mx-auto flex items-center justify-center">
             <canvas
               ref={canvasRef}
               onMouseMove={(e) => mapPointerToCanvasX(e.clientX)}
@@ -338,8 +338,8 @@ export function BrickBreakerGame() {
 
           {/* LIVELY TITLE MENU OVERLAY (Live attract-mode canvas shines behind) */}
           {hud.gameState === 'TITLE_MENU' && !settingsOpen && (
-            <div className="absolute inset-0 bg-[#0B1120]/30 flex items-center justify-center p-5">
-              <div className="w-full max-w-[460px] bg-[#0B1120]/82 backdrop-blur-md border border-slate-700/80 rounded-lg p-6 flex flex-col gap-4 shadow-2xl">
+            <div className="fixed inset-0 z-30 sm:absolute sm:inset-0 bg-[#0B1120]/65 sm:bg-[#0B1120]/30 backdrop-blur-[2px] sm:backdrop-blur-none flex items-center justify-center p-4 pb-24 sm:p-5 overflow-y-auto">
+              <div className="my-auto w-full max-w-[460px] bg-[#0B1120]/92 sm:bg-[#0B1120]/82 backdrop-blur-md border border-slate-700/80 rounded-lg p-5 sm:p-6 flex flex-col gap-4 shadow-2xl">
                 <div className="flex flex-col gap-1">
                   <p className="text-xs font-medium text-sky-400">
                     5 Seviye · Canlı Arcade Arenası
@@ -432,8 +432,8 @@ export function BrickBreakerGame() {
 
           {/* PAUSED OVERLAY */}
           {hud.gameState === 'PAUSED' && !settingsOpen && (
-            <div className="absolute inset-0 bg-[#0B1120]/75 backdrop-blur-[2px] flex items-center justify-center p-6">
-              <div className="w-full max-w-sm bg-[#111827] border border-slate-800 rounded-lg p-6 flex flex-col gap-5 text-center">
+            <div className="fixed inset-0 z-30 sm:absolute sm:inset-0 bg-[#0B1120]/75 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+              <div className="my-auto w-full max-w-sm bg-[#111827] border border-slate-800 rounded-lg p-6 flex flex-col gap-5 text-center">
                 <div className="flex flex-col gap-1">
                   <h2 className="text-xl font-bold text-[#F8FAFC]">
                     Oyun Duraklatıldı
@@ -473,8 +473,8 @@ export function BrickBreakerGame() {
 
           {/* SETTINGS MODAL */}
           {settingsOpen && (
-            <div className="absolute inset-0 bg-[#0B1120]/78 backdrop-blur-sm flex items-center justify-center p-5 z-20">
-              <div className="w-full max-w-md bg-[#111827] border border-slate-700/90 rounded-lg p-6 flex flex-col gap-5 shadow-2xl">
+            <div className="fixed inset-0 z-40 sm:absolute sm:inset-0 sm:z-20 bg-[#0B1120]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-5 overflow-y-auto">
+              <div className="my-auto w-full max-w-md bg-[#111827] border border-slate-700/90 rounded-lg p-5 sm:p-6 flex flex-col gap-5 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <div className="flex items-center gap-2">
                     <Settings className="w-4 h-4 text-sky-400" />
@@ -648,8 +648,8 @@ export function BrickBreakerGame() {
 
           {/* LEVEL WIN OVERLAY (Levels 1-4) */}
           {hud.gameState === 'LEVEL_WIN' && (
-            <div className="absolute inset-0 bg-[#0B1120]/62 backdrop-blur-[1.5px] flex items-center justify-center p-6">
-              <div className="w-full max-w-sm bg-[#111827]/92 border border-emerald-500/35 rounded-lg p-6 flex flex-col gap-5 text-center shadow-2xl">
+            <div className="fixed inset-0 z-30 sm:absolute sm:inset-0 bg-[#0B1120]/65 backdrop-blur-[1.5px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+              <div className="my-auto w-full max-w-sm bg-[#111827]/92 border border-emerald-500/35 rounded-lg p-6 flex flex-col gap-5 text-center shadow-2xl">
                 <div className="flex flex-col items-center gap-2">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <Star className="w-6 h-6 text-amber-400 fill-amber-400" />
@@ -697,8 +697,8 @@ export function BrickBreakerGame() {
 
           {/* FINAL VICTORY OVERLAY (All 5 levels cleared) */}
           {hud.gameState === 'WIN' && (
-            <div className="absolute inset-0 bg-[#0B1120]/62 backdrop-blur-[1.5px] flex items-center justify-center p-6">
-              <div className="w-full max-w-md bg-[#111827]/92 border border-amber-400/40 rounded-lg p-7 flex flex-col gap-5 text-center shadow-2xl">
+            <div className="fixed inset-0 z-30 sm:absolute sm:inset-0 bg-[#0B1120]/65 backdrop-blur-[1.5px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+              <div className="my-auto w-full max-w-md bg-[#111827]/92 border border-amber-400/40 rounded-lg p-6 sm:p-7 flex flex-col gap-5 text-center shadow-2xl">
                 <div className="flex flex-col items-center gap-2">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
@@ -753,8 +753,8 @@ export function BrickBreakerGame() {
 
           {/* GAME OVER OVERLAY */}
           {hud.gameState === 'GAME_OVER' && !settingsOpen && (
-            <div className="absolute inset-0 bg-[#0B1120]/65 backdrop-blur-[2px] flex items-center justify-center p-6">
-              <div className="w-full max-w-md bg-[#111827]/92 border border-slate-800 rounded-lg p-7 flex flex-col gap-5 text-center shadow-2xl">
+            <div className="fixed inset-0 z-30 sm:absolute sm:inset-0 bg-[#0B1120]/65 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+              <div className="my-auto w-full max-w-md bg-[#111827]/92 border border-slate-800 rounded-lg p-6 sm:p-7 flex flex-col gap-5 text-center shadow-2xl">
                 <div className="flex flex-col items-center gap-1.5">
                   <span className="text-5xl leading-none select-none" role="img" aria-label="Kaybettin">
                     💩
@@ -804,8 +804,29 @@ export function BrickBreakerGame() {
           )}
         </main>
 
+        {/* Mobile Touch Control Pad (lets phone players steer smoothly without blocking the canvas) */}
+        {hud.gameState === 'PLAYING' && (
+          <div
+            onTouchStart={(e) => {
+              if (e.touches.length > 0) {
+                mapPointerToCanvasX(e.touches[0].clientX);
+              }
+              engineRef.current?.forceLaunchIfStuck();
+            }}
+            onTouchMove={(e) => {
+              if (e.touches.length > 0) {
+                mapPointerToCanvasX(e.touches[0].clientX);
+              }
+            }}
+            className="sm:hidden w-full h-14 bg-[#111827] border border-slate-700/80 rounded-lg flex items-center justify-center gap-2 text-xs font-medium text-slate-300 select-none touch-none active:border-sky-500/70"
+          >
+            <MoveHorizontal className="w-4 h-4 text-sky-400" />
+            <span>Parmağını burada kaydırarak raketi yönet</span>
+          </div>
+        )}
+
         {/* Bottom Status & Controls Strip (No decorative dots, unboxed metadata) */}
-        <footer className="flex flex-wrap items-center justify-between gap-4 px-4 py-2.5 bg-[#111827] border border-slate-800 rounded-lg text-xs text-slate-400">
+        <footer className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 bg-[#111827] border border-slate-800 rounded-lg text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-slate-300">
               {hud.levelName} · Kalan Tuğla:{' '}
@@ -844,9 +865,10 @@ export function BrickBreakerGame() {
           <div className="flex items-center gap-3 text-slate-400 whitespace-nowrap">
             <span>Bombalardan Kaçın</span>
             <span aria-hidden="true">·</span>
-            <span>Hareket: Fare veya ← / →</span>
-            <span aria-hidden="true">·</span>
-            <span>Duraklat: P</span>
+            <span className="sm:hidden">Parmağınla Kaydır</span>
+            <span className="hidden sm:inline">Hareket: Fare veya ← / →</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="hidden sm:inline">Duraklat: P</span>
           </div>
         </footer>
       </div>

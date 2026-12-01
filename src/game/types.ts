@@ -164,7 +164,8 @@ export interface BgMote {
   size: number;
   rotation: number;
   vRot: number;
-  sides: 3 | 4 | 6;
+  points: 4 | 5 | 6;
+  twinklePhase: number;
   alpha: number;
   hueOffset: number;
 }
