@@ -1,0 +1,6 @@
+{
+  "name": "Geometrik Tuğla Kırma",
+  "description": "5 seviyeli, güçlendirmeli ve modern geometrik tasarımlı DX-Ball tarzı tuğla kırma oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
